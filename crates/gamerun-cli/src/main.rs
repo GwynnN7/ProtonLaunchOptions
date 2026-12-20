@@ -161,12 +161,12 @@ fn run() -> Result<ExitCode, LaunchFailure> {
         );
         let summary = if exec_errors.len() == 1 {
             format!(
-                "A required launch wrapper could not be executed ({}). Disable or fix it in Gamerun.",
+                "A required launch wrapper could not be executed ({}). Disable or fix it in ProtonLaunchOptions.",
                 exec_errors[0].binary
             )
         } else {
             format!(
-                "{} launch wrappers could not be executed. Disable or fix them in Gamerun.",
+                "{} launch wrappers could not be executed. Disable or fix them in ProtonLaunchOptions.",
                 exec_errors.len()
             )
         };
@@ -312,7 +312,7 @@ fn show_error_window(failure: &LaunchFailure) {
     if Command::new("zenity")
         .args([
             "--error",
-            "--title=Gamerun — Launch Failed",
+            "--title=ProtonLaunchOptions — Launch Failed",
             &format!("--text={plain_text}"),
         ])
         .status()
@@ -322,7 +322,12 @@ fn show_error_window(failure: &LaunchFailure) {
     }
 
     if Command::new("kdialog")
-        .args(["--title", "Gamerun — Launch Failed", "--error", &plain_text])
+        .args([
+            "--title",
+            "ProtonLaunchOptions — Launch Failed",
+            "--error",
+            &plain_text,
+        ])
         .status()
         .is_ok_and(|s| s.success())
     {
@@ -333,7 +338,7 @@ fn show_error_window(failure: &LaunchFailure) {
         .args([
             "-u",
             "critical",
-            &format!("Gamerun: {}", failure.title),
+            &format!("ProtonLaunchOptions: {}", failure.title),
             &failure.summary,
         ])
         .status();

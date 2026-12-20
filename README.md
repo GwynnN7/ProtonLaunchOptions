@@ -8,7 +8,7 @@ A standalone, fully data-driven Linux game launch wrapper (`gamerun`) and native
 
 - `crates/gamerun-core` — TOML config schema (`schema_version = 1`) & atomic persistence, option/preset/override/session-rule resolution engine, 5-slot command pipeline, placeholder expansion (`{home}`, `{monitor_hz}`, `{injected_args}`), dynamic CLI flag parser, and Steam / Heroic / Custom library discovery (plus safe `localconfig.vdf` patching).
 - `crates/gamerun-cli` (`gamerun`) — Fast launcher wrapper linking zero GUI libraries; resolves the command, writes `~/.local/state/gamerun/last_launch.log`, and replaces itself via `exec()`.
-- `crates/gamerun-gui` (`gamerun-gui`) — Native Linux desktop GUI built with **GTK4 + Libadwaita** (`io.github.gwynnn7.Gamerun`).
+- `crates/gamerun-gui` (`gamerun-gui`) — Native Linux desktop GUI built with **GTK4 + Libadwaita** (`io.github.gwynnn7.ProtonLaunchOptions`).
 - `assets/` — FreeDesktop launcher entry (`gamerun-gui.desktop`) and scalable SVG app icon (`gamerun-gui.svg`).
 
 ## Installation

@@ -17,7 +17,7 @@ use libadwaita as adw;
 
 use state::{ActiveView, AppController, AppState};
 
-pub const APP_ID: &str = "io.github.gwynnn7.Gamerun";
+pub const APP_ID: &str = "io.github.gwynnn7.ProtonLaunchOptions";
 
 struct ErrorDialogArgs {
     title: String,
@@ -143,7 +143,10 @@ fn run_error_dialog(err_args: ErrorDialogArgs) -> glib::ExitCode {
         let a = args_rc.clone();
         let toolbar = adw::ToolbarView::new();
         let header = adw::HeaderBar::builder()
-            .title_widget(&adw::WindowTitle::new("Gamerun", "Launch Failed"))
+            .title_widget(&adw::WindowTitle::new(
+                "ProtonLaunchOptions",
+                "Launch Failed",
+            ))
             .build();
         toolbar.add_top_bar(&header);
 
@@ -212,7 +215,7 @@ fn run_error_dialog(err_args: ErrorDialogArgs) -> glib::ExitCode {
         let spacer = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         spacer.set_hexpand(true);
         let open_gui_btn = gtk::Button::builder()
-            .label("Open Gamerun")
+            .label("Open ProtonLaunchOptions")
             .css_classes(["suggested-action"])
             .build();
         let close_btn = gtk::Button::with_label("Close");
@@ -227,7 +230,7 @@ fn run_error_dialog(err_args: ErrorDialogArgs) -> glib::ExitCode {
 
         let win = adw::ApplicationWindow::builder()
             .application(app)
-            .title("Gamerun — Launch Failed")
+            .title("ProtonLaunchOptions — Launch Failed")
             .default_width(520)
             .resizable(true)
             .content(&toolbar)
@@ -367,7 +370,7 @@ fn build_ui(app: &adw::Application, initial_game: Option<String>) {
 
     let window = adw::ApplicationWindow::builder()
         .application(app)
-        .title("Gamerun")
+        .title("ProtonLaunchOptions")
         .default_width(1180)
         .default_height(780)
         .content(&toast_overlay)

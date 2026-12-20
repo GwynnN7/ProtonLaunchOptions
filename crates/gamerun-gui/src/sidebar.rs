@@ -31,7 +31,7 @@ pub fn create_sidebar() -> SidebarWidgets {
 
     let header = adw::HeaderBar::builder()
         .show_end_title_buttons(false)
-        .title_widget(&adw::WindowTitle::new("Gamerun", ""))
+        .title_widget(&adw::WindowTitle::new("ProtonLaunchOptions", ""))
         .build();
 
     let refresh_btn = gtk::Button::builder()
@@ -184,7 +184,7 @@ pub fn create_sidebar() -> SidebarWidgets {
     toolbar_view.set_content(Some(&root_box));
 
     let page = adw::NavigationPage::builder()
-        .title("Gamerun")
+        .title("ProtonLaunchOptions")
         .child(&toolbar_view)
         .build();
 

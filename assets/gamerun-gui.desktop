@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=Gamerun
+Name=ProtonLaunchOptions
 Comment=Manage Steam, Heroic, and custom game launch options
 Exec=gamerun-gui
 Icon=gamerun-gui
 Terminal=false
 Categories=Game;Utility;Settings;
-StartupWMClass=io.github.gwynnn7.Gamerun
+StartupWMClass=io.github.gwynnn7.ProtonLaunchOptions

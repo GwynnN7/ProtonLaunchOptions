@@ -148,7 +148,7 @@ pub fn build(ctrl: &Rc<AppController>) -> gtk::Widget {
     if grouped.is_empty() {
         let empty_group = adw::PreferencesGroup::builder()
             .title("Options")
-            .description("Gamerun has zero hard-coded options. Define toggles, choices, wrappers, and environment flags in Manage Options.")
+            .description("ProtonLaunchOptions has zero hard-coded options. Define toggles, choices, wrappers, and environment flags in Manage Options.")
             .build();
         let row = adw::ActionRow::builder()
             .title("No options configured yet")
