@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e2436"/>
+      <stop offset="100%" stop-color="#121622"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#62a0ea"/>
+      <stop offset="100%" stop-color="#3584e4"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#57e389"/>
+      <stop offset="100%" stop-color="#2ec27e"/>
+    </linearGradient>
+    <linearGradient id="border" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Modern GNOME-style rounded square base -->
+  <rect x="10" y="10" width="108" height="108" rx="26" fill="url(#bg)"/>
+  <rect x="10.75" y="10.75" width="106.5" height="106.5" rx="25.25" fill="none" stroke="url(#border)" stroke-width="1.5"/>
+
+  <!-- Subtle bottom shadow bar (Adwaita icon depth cue) -->
+  <path d="M 10 92 L 10 92 A 26 26 0 0 0 36 118 L 92 118 A 26 26 0 0 0 118 92 L 118 96 A 26 26 0 0 1 92 122 L 36 122 A 26 26 0 0 1 10 96 Z" fill="#000000" fill-opacity="0.28"/>
+
+  <!-- Stylized Launch Play Emblem (upper-left / center focus) -->
+  <g transform="translate(26, 24)">
+    <!-- Rounded control badge -->
+    <rect x="0" y="0" width="76" height="44" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1.2"/>
+    <!-- D-pad on left -->
+    <rect x="17" y="12" width="6" height="20" rx="2.5" fill="#99c1f1"/>
+    <rect x="10" y="19" width="20" height="6" rx="2.5" fill="#99c1f1"/>
+    <!-- Launch Play Arrow on right -->
+    <path d="M 46 13.5 C 46 11.7 48 10.6 49.5 11.5 L 63.5 19.9 C 65 20.8 65 23 63.5 23.9 L 49.5 32.3 C 48 33.2 46 32.1 46 30.3 Z" fill="url(#accent)"/>
+  </g>
+
+  <!-- Two Minimalist Launch Option Sliders -->
+  <g transform="translate(26, 78)">
+    <!-- Slider track 1 (active blue) -->
+    <rect x="0" y="4" width="76" height="8" rx="4" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="0" y="4" width="48" height="8" rx="4" fill="url(#accent)"/>
+    <circle cx="48" cy="8" r="7" fill="#f6f8fc"/>
+    <circle cx="48" cy="8" r="3" fill="#3584e4"/>
+
+    <!-- Slider track 2 (active mint/green) -->
+    <rect x="0" y="24" width="76" height="8" rx="4" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="0" y="24" width="28" height="8" rx="4" fill="url(#mint)"/>
+    <circle cx="28" cy="28" r="7" fill="#f6f8fc"/>
+    <circle cx="28" cy="28" r="3" fill="#2ec27e"/>
+  </g>
+</svg>

@@ -1,0 +1,56 @@
+# Maintainer: GwynnN7
+pkgname=proton-launch-options-git
+pkgver=r1.0000000
+pkgrel=1
+pkgdesc="Data-driven game launch wrapper and GTK4/Libadwaita GUI for Steam and Heroic"
+arch=('x86_64')
+url="https://github.com/GwynnN7/ProtonLaunchOptions"
+license=('MIT')
+depends=('glibc' 'gcc-libs' 'glib2' 'pango' 'gtk4' 'libadwaita' 'hicolor-icon-theme')
+makedepends=('cargo' 'git' 'pkgconf')
+optdepends=(
+    'steam: Steam library integration and LaunchOptions patching'
+    'heroic-games-launcher-bin: Heroic Games Launcher library discovery'
+    'gamescope: micro-compositor wrapper support'
+    'mangohud: performance overlay support'
+    'hyprland: automatic monitor refresh rate detection via hyprctl'
+)
+provides=('proton-launch-options')
+conflicts=('proton-launch-options')
+source=("${pkgname}::git+https://github.com/GwynnN7/ProtonLaunchOptions.git")
+sha256sums=('SKIP')
+
+pkgver() {
+    cd "$srcdir/$pkgname"
+    printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+prepare() {
+    cd "$srcdir/$pkgname"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+    cd "$srcdir/$pkgname"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    cargo build --frozen --release --workspace
+}
+
+check() {
+    cd "$srcdir/$pkgname"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    cargo test --frozen --workspace
+}
+
+package() {
+    cd "$srcdir/$pkgname"
+    install -Dm755 target/release/gamerun "$pkgdir/usr/bin/gamerun"
+    install -Dm755 target/release/gamerun-gui "$pkgdir/usr/bin/gamerun-gui"
+    install -Dm644 assets/gamerun-gui.desktop "$pkgdir/usr/share/applications/gamerun-gui.desktop"
+    install -Dm644 assets/gamerun-gui.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/gamerun-gui.svg"
+    install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

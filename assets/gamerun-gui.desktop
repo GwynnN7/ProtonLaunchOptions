@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Gamerun
+Comment=Manage Steam, Heroic, and custom game launch options
+Exec=gamerun-gui
+Icon=gamerun-gui
+Terminal=false
+Categories=Game;Utility;Settings;
+StartupWMClass=io.github.gwynnn7.Gamerun

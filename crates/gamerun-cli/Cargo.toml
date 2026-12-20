@@ -1,0 +1,12 @@
+[package]
+name = "gamerun-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "gamerun"
+path = "src/main.rs"
+
+[dependencies]
+gamerun-core.workspace = true

@@ -1,0 +1,125 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust-check:
+    name: Rust Build, Test & Clippy (Arch + GTK4/Libadwaita)
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:base-devel
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          pacman -Syu --noconfirm --needed \
+            rust \
+            git \
+            pkgconf \
+            gtk4 \
+            libadwaita \
+            desktop-file-utils
+
+      - name: Cache Cargo registry and target
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/
+          key: arch-cargo-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            arch-cargo-
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Run workspace tests
+        run: cargo test --workspace
+
+      - name: Build release binaries
+        run: cargo build --release --workspace
+
+      - name: Verify gamerun CLI links zero GUI libraries
+        run: |
+          ldd target/release/gamerun
+          if ldd target/release/gamerun | grep -qiE 'gtk|adwaita|gdk|glib|pango|cairo'; then
+            echo "ERROR: gamerun CLI unexpectedly links a GUI library!"
+            exit 1
+          fi
+
+      - name: Validate desktop entry
+        run: desktop-file-validate assets/gamerun-gui.desktop
+
+  pkgbuild-check:
+    name: Arch PKGBUILD & makepkg Check
+    runs-on: ubuntu-latest
+    needs: rust-check
+    container:
+      image: archlinux:base-devel
+
+    steps:
+      - name: Checkout repository (full history for pkgver)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install build dependencies and namcap
+        run: |
+          pacman -Syu --noconfirm --needed \
+            rust \
+            git \
+            pkgconf \
+            gtk4 \
+            libadwaita \
+            namcap
+
+      - name: Lint PKGBUILD with namcap
+        run: namcap packaging/PKGBUILD
+
+      - name: Build package against current commit via makepkg
+        run: |
+          useradd -m builder
+          cp -a "$GITHUB_WORKSPACE" /tmp/repo
+          mkdir -p /tmp/pkgbuild
+          cp "$GITHUB_WORKSPACE/packaging/PKGBUILD" /tmp/pkgbuild/PKGBUILD
+
+          # Punta al commit corrente invece di clonare main da GitHub
+          sed -i "s|git+https://github.com/GwynnN7/SteamLaunchOptions.git|git+file:///tmp/repo#commit=${GITHUB_SHA}|g" \
+            /tmp/pkgbuild/PKGBUILD
+
+          chown -R builder:builder /tmp/repo /tmp/pkgbuild
+          su - builder -c "cd /tmp/pkgbuild && makepkg --noconfirm"
+
+      - name: Verify packaged files and run namcap on built archive
+        run: |
+          pkg=$(ls /tmp/pkgbuild/gamerun-git-*.pkg.tar.*)
+          echo "Built package: $pkg"
+          namcap "$pkg"
+
+          filelist=$(bsdtar -tf "$pkg")
+          for expected in \
+            "usr/bin/gamerun" \
+            "usr/bin/gamerun-gui" \
+            "usr/share/applications/gamerun-gui.desktop" \
+            "usr/share/icons/hicolor/scalable/apps/gamerun-gui.svg"
+          do
+            if ! grep -qx "$expected" <<< "$filelist"; then
+              echo "ERROR: Missing expected file in package: $expected"
+              exit 1
+            fi
+          done
