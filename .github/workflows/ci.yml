@@ -73,11 +73,6 @@ jobs:
       image: archlinux:base-devel
 
     steps:
-      - name: Checkout repository (full history for pkgver)
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
       - name: Install build dependencies and namcap
         run: |
           pacman -Syu --noconfirm --needed \
@@ -87,6 +82,11 @@ jobs:
             gtk4 \
             libadwaita \
             namcap
+
+      - name: Checkout repository (full history for pkgver)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Lint PKGBUILD with namcap
         run: namcap packaging/PKGBUILD
