@@ -1,4 +1,4 @@
-# gamerun
+# ProtonLaunchOptions
 
 A standalone, fully data-driven Linux game launch wrapper (`gamerun`) and native desktop GUI (`gamerun-gui`) built in Rust.
 
