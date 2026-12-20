@@ -107,7 +107,7 @@ jobs:
 
       - name: Verify packaged files and run namcap on built archive
         run: |
-          pkg=$(ls /tmp/pkgbuild/proton-launch-options-git-*.pkg.tar.*)
+          pkg=$(find /tmp/pkgbuild -maxdepth 1 -name 'proton-launch-options-git-*.pkg.tar.*' ! -name '*-debug-*' | head -n1)
           echo "Built package: $pkg"
           namcap "$pkg"
 
