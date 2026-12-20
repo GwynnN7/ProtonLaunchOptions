@@ -99,7 +99,7 @@ jobs:
           cp "$GITHUB_WORKSPACE/packaging/PKGBUILD" /tmp/pkgbuild/PKGBUILD
 
           # Punta al commit corrente invece di clonare main da GitHub
-          sed -i "s|git+https://github.com/GwynnN7/SteamLaunchOptions.git|git+file:///tmp/repo#commit=${GITHUB_SHA}|g" \
+          sed -i "s|git+https://github.com/GwynnN7/ProtonLaunchOptions.git|git+file:///tmp/repo#commit=${GITHUB_SHA}|g" \
             /tmp/pkgbuild/PKGBUILD
 
           chown -R builder:builder /tmp/repo /tmp/pkgbuild
@@ -107,7 +107,7 @@ jobs:
 
       - name: Verify packaged files and run namcap on built archive
         run: |
-          pkg=$(ls /tmp/pkgbuild/gamerun-git-*.pkg.tar.*)
+          pkg=$(ls /tmp/pkgbuild/proton-launch-options-git-*.pkg.tar.*)
           echo "Built package: $pkg"
           namcap "$pkg"
 
